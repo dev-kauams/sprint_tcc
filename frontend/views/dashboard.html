@@ -51,19 +51,20 @@
     /* STAT CARDS */
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .stat-card {
+      display: flex; flex-direction: column; gap: .45rem;
       background: var(--bg-component-w); border-radius: var(--br-base);
-      padding: 1.2rem 1.4rem; position: relative; overflow: hidden;
-      border: var(--border-thin) solid var(--color-border);
-      transition: transform .15s, box-shadow .15s;
+      padding: 1.35rem 1.4rem 1.25rem; position: relative; overflow: hidden;
+      border: var(--border-thin) solid transparent;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
     }
-    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #0002; }
+    .stat-card:hover { transform: scale(1.02); border-color: var(--bg-block); }
     .stat-card .accent { position: absolute; top:0; left:0; width:100%; height:5px; }
     .stat-card .accent-primary { background: var(--color-primary); }
     .stat-card .accent-success { background: var(--color-success); }
     .stat-card .accent-info { background: var(--color-info); }
     .stat-card .accent-warning { background: var(--color-warning); }
     .stat-card .accent-danger { background: var(--color-danger); }
-    .stat-card .icon   { font-size: 2rem; margin-bottom: .3rem; }
+    .stat-card .icon   { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: .35rem; border-radius: var(--radius-md); background: var(--card-surface-muted); font-size: 1.5rem; }
     .stat-card .label  { font-size: var(--font-size-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted); }
     .stat-card .valor  { font-size: 2.5rem; font-weight: 900; color: var(--bg-base-d); line-height: 1.1; }
 

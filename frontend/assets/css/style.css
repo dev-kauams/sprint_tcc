@@ -62,6 +62,8 @@
   --border-control: 2px;
   --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.3);
+  --card-padding: 1.25rem;
+  --card-gap: 0.875rem;
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
@@ -489,42 +491,77 @@ body {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        place-items: center;
+        align-items: stretch;
         gap: var(--space-5);
 
         .card-class {
           display: flex;
           align-self: flex-start;
           flex-direction: column;
+          justify-content: flex-start;
+          gap: var(--card-gap);
           min-width: clamp(250px, 25dvw, 350px);
-          max-height: clamp(350px, 30dvh, 400px);
-          padding: 1rem;
-          transition: height 0.25s ease-in;
+          width: 100%;
+          min-height: 230px;
+          max-height: none;
+          padding: var(--card-padding);
+          background: var(--bg-component-w);
+          border: var(--border-thin) solid transparent;
+          border-radius: var(--radius-lg);
+          transition: transform var(--transition-base), border-color var(--transition-base);
+
+          &:hover {
+            transform: scale(1.02);
+            border-color: var(--bg-block);
+          }
 
           & h3 {
-            text-align: center;
+            margin: 0;
+            color: var(--color-text);
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: left;
+          }
+
+          & p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            line-height: var(--line-height-body);
           }
 
           .card-class-button {
-            width: 0;
-            height: 40px;
+            width: 100%;
+            max-height: 0;
             overflow: hidden;
             margin: 0 auto;
             margin-top: auto;
+            padding: 0;
             background-color: transparent;
             color: transparent;
-            border: none;
-            transition: all 0.2s ease;
+            border: var(--border-thin) solid transparent;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: max-height var(--transition-base), padding var(--transition-base), background-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
           }
 
           &.expanded {
-            height: calc(100% + 2rem);
+            min-height: 300px;
+            transform: scale(1.01);
+            border-color: var(--bg-block);
 
             .card-class-button {
-              width: 100%;
+              max-height: 3rem;
+              padding: 0.625rem 0.875rem;
               background-color: var(--bg-block);
-              border-radius: var(--br-base);
               color: var(--text-base-w);
+              border-color: var(--bg-block);
+              opacity: 1;
+              pointer-events: auto;
 
               &:hover {
                 background-color: var(--bg-component-d);
@@ -541,52 +578,59 @@ body {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        place-items: center;
+        align-items: stretch;
         gap: 1.5rem;
 
         .aula-card {
           display: flex;
           flex-direction: column;
-          padding: 1.2rem;
-          min-height: clamp(300px, 40dvh, 400px);
+          gap: var(--card-gap);
+          padding: var(--card-padding);
+          min-height: 320px;
           width: 100%;
-          transition: border 0.3s ease;
-          border: 2px solid transparent;
+          height: 100%;
+          background: var(--bg-component-w);
+          border: var(--border-thin) solid transparent;
+          border-radius: var(--radius-lg);
+          transition: transform var(--transition-base), border-color var(--transition-base);
 
           &:hover {
-            border: 2px solid var(--bg-block);
+            transform: scale(1.02);
+            border-color: var(--bg-block);
           }
 
           h3 {
-            text-align: center;
-            vertical-align: middle;
-            height: 20%;
-            font-size: clamp(1.5rem, 2vw, 2.5rem);
+            margin: 0;
+            color: var(--color-text);
+            font-size: var(--font-size-lg);
+            line-height: 1.25;
           }
 
           .meta {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.3rem;
-            justify-content: center;
+            justify-content: flex-start;
             span {
               background-color: var(--bg-component-d);
               color: var(--text-base-w);
-              padding: 0.2rem 0.5rem;
-              border-radius: var(--br-base);
+              padding: 0.35rem 0.625rem;
+              border-radius: var(--radius-sm);
+              font-size: var(--font-size-xs);
+              font-weight: 600;
             }
           }
 
           .conteudo {
             flex: 1;
-            margin-top: 0.5rem;
-            border: 2px solid var(--bg-block);
+            margin-top: 0.25rem;
+            border: var(--border-thin) solid var(--bg-block);
             color: var(--text-base-d);
-            padding: 0.8rem;
-            border-radius: var(--br-base);
+            padding: 0.875rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-base-w);
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            line-height: var(--line-height-body);
           }
 
           .buttons {
@@ -597,23 +641,26 @@ body {
 
             & button {
               flex: 1;
-              padding: 0.8rem;
-              border-radius: var(--br-base);
-              border: none;
+              padding: 0.7rem 0.875rem;
+              border-radius: var(--radius-sm);
+              border: var(--border-thin) solid var(--bg-block);
               background-color: var(--bg-block);
               color: var(--text-base-w);
+              font-weight: 700;
               cursor: pointer;
-              transition: background-color 0.3s ease;
+              transition: background-color var(--transition-fast), border-color var(--transition-fast);
               &:nth-child(1):hover {
                 background-color: var(--bg-component-d);
               }
               &:nth-child(2) {
                 background-color: transparent;
                 color: var(--bg-block);
-                border: 2px solid var(--bg-block);
-                transition: all 0.2s ease;
+                border-color: var(--bg-block);
+                background: transparent;
+                transition: background-color var(--transition-fast), color var(--transition-fast);
                 &:hover {
-                  box-shadow: inset 0 0 0 1px var(--bg-block);
+                  background-color: var(--bg-block);
+                  color: var(--text-base-w);
                 }
               }
             }
@@ -637,7 +684,8 @@ body {
           background-color: var(--bg-component-w);
           overflow: hidden;
           width: 5dvw;
-          border-radius: var(--br-base);
+          border: var(--border-thin) solid transparent;
+          border-radius: var(--radius-lg);
           transition:
             width 0.3s ease,
             border-radius 0.2s ease;
@@ -778,7 +826,8 @@ body {
           grid-template-rows: 10% 1fr 10%;
           width: 100%;
           gap: 1rem;
-          border-radius: var(--br-base);
+          border: var(--border-thin) solid transparent;
+          border-radius: var(--radius-lg);
           background-color: var(--bg-component-w);
           padding: 0.5rem;
 
@@ -960,19 +1009,27 @@ body {
         flex-direction: column;
         gap: 1.5rem;
         .atividade-card {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: var(--card-gap);
           background-color: var(--bg-component-w);
-          padding: 1rem;
-          border-radius: var(--br-base);
-          transition: all 0.3s ease;
+          padding: var(--card-padding);
+          border: var(--border-thin) solid transparent !important;
+          border-radius: var(--radius-lg);
+          transition: transform var(--transition-base), border-color var(--transition-base);
 
           &:hover {
-            box-shadow: inset 0 0 0 2px;
+            transform: scale(1.02);
+            border-color: var(--bg-block) !important;
           }
+
+          h3 { margin: 0; color: var(--color-text); font-size: var(--font-size-lg); }
           .meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 0.5rem;
+            margin-top: 0;
 
             .meta-info {
               display: flex;
@@ -981,18 +1038,20 @@ body {
               span {
                 background-color: var(--bg-component-d);
                 color: var(--text-base-w);
-                padding: 0.2rem 0.5rem;
-                border-radius: var(--br-base);
-                font-size: 0.75rem;
+                padding: 0.35rem 0.625rem;
+                border-radius: var(--radius-sm);
+                font-size: var(--font-size-xs);
+                font-weight: 600;
               }
             }
 
             button {
-              padding: 0.8rem 1.5rem;
-              border-radius: var(--br-base);
-              border: none;
+              padding: 0.7rem 1rem;
+              border-radius: var(--radius-sm);
+              border: var(--border-thin) solid var(--bg-block);
               background-color: var(--bg-block);
               color: var(--text-base-w);
+              font-weight: 700;
               cursor: pointer;
               transition: background-color 0.3s ease;
 

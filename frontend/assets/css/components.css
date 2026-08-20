@@ -238,19 +238,30 @@
 /* CARD */
 
 .card {
-  height: 8rem;
-  width: 15rem;
-  background-color: var(--bg-component-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 8rem;
+  width: min(100%, 22rem);
+  padding: var(--card-padding);
+  background: var(--bg-component-w);
+  border: var(--border-thin) solid transparent;
   border-radius: var(--br-base);
   color: var(--text-base-d);
-  gap: 0.5rem;
+  gap: var(--card-gap);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+
+  &:hover {
+    transform: scale(1.02);
+    border-color: var(--bg-block);
+  }
 }
 
 .card:has(img) {
-  margin-top: 10px;
-  height: 25rem;
-  width: 20rem;
+  min-height: 25rem;
+  width: min(100%, 20rem);
+  padding: 0;
   overflow: hidden;
+  gap: 0;
   &:hover {
     & img {
       scale: 100%;
@@ -281,9 +292,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: clamp(300px, 12rem, 16rem);
+  min-height: 18rem;
+  height: auto;
   width: clamp(250px, 30rem, 25vw);
-  transition: height 0.4s ease;
+  transition: transform var(--transition-base), border-color var(--transition-base);
 
   .info-classroom {
     flex: 1;
@@ -304,14 +316,11 @@
   }
 
   .more-info-classroom {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: static;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: all 0.2s;
+    transition: max-height var(--transition-base), opacity var(--transition-base);
   }
 
   .more-info-input {
@@ -342,7 +351,9 @@
   }
 
   &:has(input:checked) {
-    height: clamp(450px, 20rem, 40vh);
+    min-height: 28rem;
+    transform: scale(1.02);
+    border-color: var(--bg-block);
 
      .info-classroom {
       opacity: 0;
@@ -353,7 +364,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      max-height: 400px;
+      max-height: 40rem;
       opacity: 1;
 
       
