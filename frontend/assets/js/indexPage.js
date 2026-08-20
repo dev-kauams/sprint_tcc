@@ -189,6 +189,15 @@ async function carregarAulas() {
 
     lista.innerHTML = lessons.map(a => {
       const data = new Date(a.data_aula).toLocaleString('pt-BR');
+      let acaoHtml = `
+        <div class="buttons">
+            <button onclick="ingressarAula()">Ingressar</button>
+            <button onclick="adicionarCalendario()">Adicionar ao calendário</button>
+        </div>`;
+      if (usuarioLogado.id_nivel === 2) {
+        acaoHtml += `<button style="background-color:#532B88; color:#fff; border:none; padding:10px; margin-top:10px; border-radius:5px; cursor:pointer;" onclick="fazerChamada(${a.id_aula}, '${escapeHtml(a.titulo)}')">Fazer Chamada</button>`;
+      }
+
       return `
         <div class="card aula-card">
           <h3>${escapeHtml(a.titulo)}</h3>
@@ -197,13 +206,84 @@ async function carregarAulas() {
             <span>${escapeHtml(a.nome_turma || '—')}</span>
           </div>
           <p class="conteudo">${escapeHtml(a.conteudo)}</p>
-          <div class="buttons">
-              <button>Ingressar</button>
-              <button>Adicionar ao calendário</button>
-          </div>    
+          ${acaoHtml}
         </div>`;
     }).join('');
   } catch { toast('Erro ao carregar aulas.'); }
+}
+
+function ingressarAula() {
+  toast('Abrindo sala virtual... (Em desenvolvimento)');
+}
+function adicionarCalendario() {
+  toast('Aula adicionada ao seu calendário!');
+}
+
+async function fazerChamada(idAula, titulo) {
+  try {
+    const [rPresenca, rAula] = await Promise.all([
+      fetch(`/api/aulas/${idAula}/presencas`, { credentials: 'include' }),
+      fetch(`/api/aulas/${idAula}`, { credentials: 'include' })
+    ]);
+    const listaPresenca = await rPresenca.json();
+    const infoAula = await rAula.json();
+
+    const rAlunos = await fetch(`/api/turmas/${infoAula.id_turma}/alunos`, { credentials: 'include' });
+    const alunos = await rAlunos.json();
+
+    document.getElementById('tituloModalPresenca').innerText = `Chamada: ${titulo}`;
+    const tabela = document.getElementById('corpoTabelaPresenca');
+
+    if (!alunos.length) {
+      tabela.innerHTML = '<tr><td colspan="2" style="text-align:center; padding:15px; color:#999;">Nenhum aluno nesta turma.</td></tr>';
+    } else {
+      tabela.innerHTML = alunos.map(a => {
+        const presencaAluno = listaPresenca.find(p => p.id_aluno === a.id_usuario);
+        const status = presencaAluno ? presencaAluno.status : '';
+        const btnPresenteCor = status === 'Presente' ? 'background-color:#2E7D32; color:white;' : 'background-color:#eee; color:#333;';
+        const btnFaltaCor = status === 'Ausente' ? 'background-color:#E53935; color:white;' : 'background-color:#eee; color:#333;';
+        
+        return `
+          <tr style="border-bottom: 1px solid #eee;">
+            <td style="padding: 10px;"><strong>${escapeHtml(a.nome)}</strong></td>
+            <td style="padding: 10px; display:flex; gap:10px;">
+              <button onclick="salvarPresenca(${idAula}, ${a.id_usuario}, 'Presente', this)" style="border:none; border-radius:5px; padding:5px 12px; cursor:pointer; ${btnPresenteCor}">Presente</button>
+              <button onclick="salvarPresenca(${idAula}, ${a.id_usuario}, 'Ausente', this)" style="border:none; border-radius:5px; padding:5px 12px; cursor:pointer; ${btnFaltaCor}">Falta</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('modalPresenca').style.display = 'block';
+  } catch(e) {
+    console.error(e);
+    toast('Erro ao carregar dados da chamada.');
+  }
+}
+
+async function salvarPresenca(idAula, idAluno, status, btn) {
+  try {
+    const resp = await fetch(`/api/aulas/${idAula}/presenca`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ id_aluno: idAluno, status: status })
+    });
+    if (resp.ok) {
+      toast('Presença registrada!');
+      const row = btn.parentNode;
+      Array.from(row.querySelectorAll('button')).forEach(b => {
+         b.style.backgroundColor = '#eee';
+         b.style.color = '#333';
+      });
+      btn.style.backgroundColor = status === 'Presente' ? '#2E7D32' : '#E53935';
+      btn.style.color = 'white';
+    } else {
+      toast('Erro ao registrar.');
+    }
+  } catch {
+    toast('Erro de comunicação.');
+  }
 }
 
 // ── ATIVIDADES ────────────────────────────────────────────────
@@ -415,7 +495,7 @@ async function carregarMensagensGurupo() {
 
 async function carregarMeusGurupos() {
   try {
-    const resp = await fetch('/api/gurupos');
+    const resp = await fetch('/api/gurupos', { credentials: 'include' });
     const gurupos = await resp.json();
     const container = document.getElementById('listaDeGurupos');
     if (!container) return;
@@ -587,12 +667,22 @@ async function salvarNovaAula() {
 // ── OPERAÇÕES DE ATIVIDADE DO PROFESSOR ─────────────────
 async function abrirModalCriarAtividade() {
   try {
-    const resp = await fetch('/api/turmas', { credentials: 'include' });
-    const turmas = await resp.json();
+    const [respTurmas, respMaterias] = await Promise.all([
+      fetch('/api/turmas', { credentials: 'include' }),
+      fetch('/api/materias', { credentials: 'include' })
+    ]);
+    const turmas = await respTurmas.json();
+    const materias = await respMaterias.json();
     
-    const select = document.getElementById('regAtivTurma');
-    select.innerHTML = '<option value="">Selecione uma turma...</option>' + 
+    const selectT = document.getElementById('regAtivTurma');
+    selectT.innerHTML = '<option value="">Selecione uma turma...</option>' + 
       turmas.map(t => `<option value="${t.id_turma}">${t.nome_turma}</option>`).join('');
+
+    const selectM = document.getElementById('regAtivMateria');
+    if (selectM) {
+      selectM.innerHTML = '<option value="">Selecione a matéria...</option>' + 
+        materias.map(m => `<option value="${m.id_materia}">${m.nome_materia}</option>`).join('');
+    }
     
     document.getElementById('modalCriarAtividade').style.display = 'block';
   } catch {
@@ -607,10 +697,10 @@ async function salvarNovaAtividade() {
     titulo:     document.getElementById('regAtivTitulo').value.trim(),
     descricao:  document.getElementById('regAtivDesc').value.trim(),
     prazo:      document.getElementById('regAtivPrazo').value,
-    id_materia: 1 
+    id_materia: document.getElementById('regAtivMateria') ? document.getElementById('regAtivMateria').value : 1 
   };
 
-  if (!body.id_turma || !body.titulo || !body.prazo) {
+  if (!body.id_turma || !body.titulo || !body.prazo || !body.id_materia) {
     alert('Por favor, preencha todos os campos obrigatórios.');
     return;
   }

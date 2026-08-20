@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,241 +10,301 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
+
 <body class="body-index">
 
-<header class="flex">
-  <img src="/assets/img/logo.png" alt="Logo" class="logo">
-  <div class="search-bar">
-    <p>Portal do Aluno / Professor</p>
-  </div>
-  <div class="user-info">
-    <img src="/assets/img/account.svg" alt="Profile">
-    <p id="username-info">Carregando...</p>
-  </div>
-</header>
-
-<nav class="flex flex-col align-items-center">
-  <div class="icon-gruop">
-    <a href="#turmas" class="icon" title="Turmas">
-      <svg viewBox="0 -960 960 960" height="24" width="24"><path d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm360-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z"/></svg>
-    </a>
-    <a href="#aulas" class="icon" title="Aulas">
-      <svg viewBox="0 -960 960 960" height="24" width="24"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"/></svg>
-    </a>
-    <a href="#atividades" class="icon" title="Atividades">
-      <svg viewBox="0 -960 960 960" height="24" width="24"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm200-190q13 0 21.5-8.5T510-820q0-13-8.5-21.5T480-850q-13 0-21.5 8.5T450-820q0 13 8.5 21.5T480-790ZM200-200v-560 560Z"/></svg>
-    </a>
-    <a href="#calendario" class="icon" title="Calendário">
-      <svg viewBox="0 -960 960 960" height="24" width="24"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"/></svg>
-    </a>
-    <a href="#chat" class="icon" title="Gurupos" onclick="setTimeout(carregarMeusGurupos, 50)">
-      <svg viewBox="0 0 24 24" height="24" width="24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    </a>
-  </div>
-  <div class="setting-gruop">
-    <a href="#" class="icon" id="btnLogout" title="Sair">
-      <svg viewBox="0 0 24 24" height="24" width="24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-    </a>
-  </div>
-</nav>
-
-<main class="flex flex-col">
-
-  <!-- ── TURMAS ── -->
-  <section id="turmas" class="content-section">
-    <h1>Turmas</h1>
-    <button class="enter-room-button" id="btnIngresso">Ingressar em uma turma</button>
-    <div class="card-gruop" id="gridTurmas">
-      <p style="color:#888;font-size:.9rem;">Carregando turmas...</p>
+  <header class="flex">
+    <img src="/assets/img/logo.png" alt="Logo" class="logo">
+    <div class="search-bar">
+      <p>Portal do Aluno / Professor</p>
     </div>
-  </section>
-
-  <section id="aulas" class="content-section disable-section">
-    <h1>Aulas</h1>
-    <div class="card-gruop" id="listaAulas">
-      <p style="color:#888;">Carregando aulas...</p>
+    <div class="user-info">
+      <img src="/assets/img/account.svg" alt="Profile">
+      <p id="username-info">Carregando...</p>
     </div>
-  </section>
+  </header>
 
-  <section id="atividades" class="content-section disable-section">
-    <h1>Atividades</h1>
-    <div class="card-gruop" id="listaAtividades">
-      <p style="color:#888;">Carregando atividades...</p>
+  <nav class="flex flex-col align-items-center">
+    <div class="icon-gruop">
+      <a href="#turmas" class="icon" title="Turmas">
+        <svg viewBox="0 -960 960 960" height="24" width="24">
+          <path
+            d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm360-160q0 66-47 113t-113 47q-11 0-28-2.5t-28-5.5q27-32 41.5-71t14.5-81q0-42-14.5-81T544-792q14-5 28-6.5t28-1.5q66 0 113 47t47 113ZM120-240h480v-32q0-11-5.5-20T580-306q-54-27-109-40.5T360-360q-56 0-111 13.5T140-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T440-640q0-33-23.5-56.5T360-720q-33 0-56.5 23.5T280-640q0 33 23.5 56.5T360-560Zm0 320Zm0-400Z" />
+        </svg>
+      </a>
+      <a href="#aulas" class="icon" title="Aulas">
+        <svg viewBox="0 -960 960 960" height="24" width="24">
+          <path
+            d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z" />
+        </svg>
+      </a>
+      <a href="#atividades" class="icon" title="Atividades">
+        <svg viewBox="0 -960 960 960" height="24" width="24">
+          <path
+            d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm200-190q13 0 21.5-8.5T510-820q0-13-8.5-21.5T480-850q-13 0-21.5 8.5T450-820q0 13 8.5 21.5T480-790ZM200-200v-560 560Z" />
+        </svg>
+      </a>
+      <a href="#calendario" class="icon" title="Calendário">
+        <svg viewBox="0 -960 960 960" height="24" width="24">
+          <path
+            d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z" />
+        </svg>
+      </a>
+      <a href="#chat" class="icon" title="Gurupos" onclick="setTimeout(carregarMeusGurupos, 50)">
+        <svg viewBox="0 0 24 24" height="24" width="24">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+      </a>
     </div>
-  </section>
+    <div class="setting-gruop">
+      <a href="#" class="icon" id="btnLogout" title="Sair">
+        <svg viewBox="0 0 24 24" height="24" width="24">
+          <path
+            d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+        </svg>
+      </a>
+    </div>
+  </nav>
 
-  <!-- ── CALENDÁRIO ── -->
-  <section id="calendario" class="content-section disable-section">
-    <aside>
-      <h2>Tarefas do Mês</h2>
-      <ul id="listaTarefas"><li style="opacity:.6;">Carregando...</li></ul>
-    </aside>
-    <div class="calendar-header">
-      <h1>Calendário</h1>
-      <div class="month-selector">
-        <button class="prev-month" id="btnPrevMes">&#8249;</button>
-        <h2 id="labelMes">—</h2>
-        <button class="next-month" id="btnProxMes">&#8250;</button>
+  <main class="flex flex-col">
+
+    <!-- ── TURMAS ── -->
+    <section id="turmas" class="content-section">
+      <h1>Turmas</h1>
+      <button class="enter-room-button" id="btnIngresso">Ingressar em uma turma</button>
+      <div class="card-gruop" id="gridTurmas">
+        <p style="color:#888;font-size:.9rem;">Carregando turmas...</p>
       </div>
-    </div>
-    <table id="tabelaCalendario">
-      <thead>
-        <tr><th>Dom</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th></tr>
-      </thead>
-      <tbody id="corpoCalendario"></tbody>
-    </table>
-  </section>
+    </section>
 
-  <section id="chat" class="content-section disable-section">
-    <div class="gurupos-container" style="display: flex; width: 100%; height: 100%;">
-      
-      <aside class="gurupos-sidebar">
-        <div id="buttonSidebar">
-          <svg viewBox="0 0 24 24" height="20" width="20"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2z"/></svg>
-        </div>
-        <div class="sidebar">
-          <h3>Gurupos</h3>
-          
-          <div class="gurupos-entrar">
-            <label class="">Entrar via Código</label>
-            <div class="gurupos-input">
-              <input type="text" id="inputCodigoGurupo" placeholder="Ex: X7K2A" class="" maxlength="5">
-              <button class="" onclick="entrarEmGurupo()">Ir</button>
-            </div>
-          </div>
-  
-          <div class="gurupos-entrar">
-            <label class="">Criar Gurupo</label>
-            <div class="gurupos-input">
-              <input type="text" id="inputNomeGurupo" placeholder="Nome do grupo..." class="">
-              <button class="" onclick="criarNovoGurupo()">+</button>
-            </div>
-          </div>
-  
-          <hr>
-          <label class="gurupos-channels">Seus Canais Ativos</label>
-          
-          <div class="gurupos-list" id="listaDeGurupos">
-            <p class="text-muted">Você ainda não entrou em nenhum Gurupo.</p>
-          </div>
-        </div>
+    <section id="aulas" class="content-section disable-section">
+      <h1>Aulas</h1>
+      <div class="card-gruop" id="listaAulas">
+        <p style="color:#888;">Carregando aulas...</p>
+      </div>
+    </section>
+
+    <section id="atividades" class="content-section disable-section">
+      <h1>Atividades</h1>
+      <div class="card-gruop" id="listaAtividades">
+        <p style="color:#888;">Carregando atividades...</p>
+      </div>
+    </section>
+
+    <!-- ── CALENDÁRIO ── -->
+    <section id="calendario" class="content-section disable-section">
+      <aside>
+        <h2>Tarefas do Mês</h2>
+        <ul id="listaTarefas">
+          <li style="opacity:.6;">Carregando...</li>
+        </ul>
       </aside>
+      <div class="calendar-header">
+        <h1>Calendário</h1>
+        <div class="month-selector">
+          <button class="prev-month" id="btnPrevMes">&#8249;</button>
+          <h2 id="labelMes">—</h2>
+          <button class="next-month" id="btnProxMes">&#8250;</button>
+        </div>
+      </div>
+      <table id="tabelaCalendario">
+        <thead>
+          <tr>
+            <th>Dom</th>
+            <th>Seg</th>
+            <th>Ter</th>
+            <th>Qua</th>
+            <th>Qui</th>
+            <th>Sex</th>
+            <th>Sáb</th>
+          </tr>
+        </thead>
+        <tbody id="corpoCalendario"></tbody>
+      </table>
+    </section>
 
-      <div class="gurupos-chat-window">
-        <header class="chat-header">
-          <div class="header-left">
-            <div class="group-icon" id="nomeGurupoAtivo">Selecione ou crie um Gurupo</div>
-          </div>
-          <div class="header-right"><span class="dots">...</span></div>
-        </header>
+    <section id="chat" class="content-section disable-section">
+      <div class="gurupos-container" style="display: flex; width: 100%; height: 100%;">
 
-        <div class="chat-content" id="chatContent">
-          <div>
-            <p><i class="bi bi-chat-left-dots"></i> Escolha um Gurupo ao lado para ler e enviar mensagens.</p>
+        <aside class="gurupos-sidebar">
+          <div id="buttonSidebar">
+            <svg viewBox="0 0 24 24" height="20" width="20">
+              <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2z" />
+            </svg>
           </div>
-          
-          <div class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Selecione um grupo primeiro..." disabled>
-            <button id="btnEnviarMsg" disabled>Enviar</button>
+          <div class="sidebar">
+            <h3>Gurupos</h3>
+
+            <div class="gurupos-entrar">
+              <label class="">Entrar via Código</label>
+              <div class="gurupos-input">
+                <input type="text" id="inputCodigoGurupo" placeholder="Ex: X7K2A" class="" maxlength="5">
+                <button class="" onclick="entrarEmGurupo()">Ir</button>
+              </div>
+            </div>
+
+            <div class="gurupos-entrar">
+              <label class="">Criar Gurupo</label>
+              <div class="gurupos-input">
+                <input type="text" id="inputNomeGurupo" placeholder="Nome do grupo..." class="">
+                <button class="" onclick="criarNovoGurupo()">+</button>
+              </div>
+            </div>
+
+            <hr>
+            <label class="gurupos-channels">Seus Canais Ativos</label>
+
+            <div class="gurupos-list" id="listaDeGurupos">
+              <p class="text-muted">Você ainda não entrou em nenhum Gurupo.</p>
+            </div>
           </div>
+        </aside>
+
+        <div class="gurupos-chat-window">
+          <header class="chat-header">
+            <div class="header-left">
+              <div class="group-icon" id="nomeGurupoAtivo">Selecione ou crie um Gurupo</div>
+            </div>
+            <div class="header-right"><span class="dots">...</span></div>
+          </header>
+
+          <div class="chat-content" id="chatContent">
+            <div>
+              <p><i class="bi bi-chat-left-dots"></i> Escolha um Gurupo ao lado para ler e enviar mensagens.</p>
+            </div>
+
+            <div class="chat-input-area">
+              <input type="text" id="chatInput" placeholder="Selecione um grupo primeiro..." disabled>
+              <button id="btnEnviarMsg" disabled>Enviar</button>
+            </div>
+          </div>
+
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
 
-</main>
-
-<!-- <footer class="flex">
+  <!-- <footer class="flex">
   <a href="#">Política de Privacidade</a>
   <a href="#">Termos de Uso</a>
 </footer> -->
 
-<!-- ══ MODAL INGRESSO ══ -->
-<div class="modal-overlay modal-turma-overlay" id="modalIngresso">
-  <div class="modal">
-    <h3>Ingressar em uma turma</h3>
-    <select id="selectTurmaIngresso">
-      <option value="">Selecione a turma...</option>
-    </select>
-    <div class="button-gruop">
-      <button class="button-cancel" onclick="fecharModalIngresso()">
-        <div class="button-hover"></div>
-        <svg viewBox="0 0 24 24" height="20" width="20"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-      <button class="btn-primary" id="btnConfirmarIngresso">Entrar</button>
+  <!-- ══ MODAL INGRESSO ══ -->
+  <div class="modal-overlay modal-turma-overlay" id="modalIngresso">
+    <div class="modal">
+      <h3>Ingressar em uma turma</h3>
+      <select id="selectTurmaIngresso">
+        <option value="">Selecione a turma...</option>
+      </select>
+      <div class="button-gruop">
+        <button class="button-cancel" onclick="fecharModalIngresso()">
+          <div class="button-hover"></div>
+          <svg viewBox="0 0 24 24" height="20" width="20">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+        <button class="btn-primary" id="btnConfirmarIngresso">Entrar</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="modal-gl-overlay" id="modalCriarAula">
-  <div class="modal-gl">
-    <h3>Publicar Nova Aula</h3>
-    <div class="modal-gl-field">
-      <label>Selecionar Turma:</label>
-      <select id="regAulaTurma"></select>
-    </div>
-    <div class="modal-gl-field">
-      <label>Título da Aula:</label>
-      <input type="text" id="regAulaTitulo">
-    </div>
-    <div class="modal-gl-field">
-      <label>Conteúdo / Conteúdo Programático:</label>
-      <textarea id="regAulaConteudo" rows="4"></textarea>
-    </div>
-    <div class="modal-gl-field modal-gl-field-last">
-      <label>Data da Aula:</label>
-      <input type="datetime-local" id="regAulaData">
-    </div>
-    <div class="modal-gl-actions">
-      <button class="modal-gl-cancel" onclick="document.getElementById('modalCriarAula').style.display='none'">Cancelar</button>
-      <button class="modal-gl-submit" onclick="salvarNovaAula()">Publicar Aula</button>
+  <div class="modal-gl-overlay" id="modalCriarAula">
+    <div class="modal-gl">
+      <h3>Publicar Nova Aula</h3>
+      <div class="modal-gl-field">
+        <label>Selecionar Turma:</label>
+        <select id="regAulaTurma"></select>
+      </div>
+      <div class="modal-gl-field">
+        <label>Título da Aula:</label>
+        <input type="text" id="regAulaTitulo">
+      </div>
+      <div class="modal-gl-field">
+        <label>Conteúdo / Conteúdo Programático:</label>
+        <textarea id="regAulaConteudo" rows="4"></textarea>
+      </div>
+      <div class="modal-gl-field modal-gl-field-last">
+        <label>Data da Aula:</label>
+        <input type="datetime-local" id="regAulaData">
+      </div>
+      <div class="modal-gl-actions">
+        <button class="modal-gl-cancel"
+          onclick="document.getElementById('modalCriarAula').style.display='none'">Cancelar</button>
+        <button class="modal-gl-submit" onclick="salvarNovaAula()">Publicar Aula</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Modal de Criar Atividade Professor -->
-<div class="modal-enviar-atividade" id="modalCriarAtividade">
-  <div class="modal-content">
-    <span class="modal-close" onclick="document.getElementById('modalCriarAtividade').style.display='none'">&times;</span>
-    <h2>Criar Nova Atividade</h2>
-    
-    <label>Turma Alvo *</label>
-    <select id="regAtivTurma"></select>
+  <!-- Modal de Criar Atividade Professor -->
+  <div class="modal-enviar-atividade" id="modalCriarAtividade">
+    <div class="modal-content">
+      <span class="modal-close"
+        onclick="document.getElementById('modalCriarAtividade').style.display='none'">&times;</span>
+      <h2>Criar Nova Atividade</h2>
 
-    <label>Título da Atividade *</label>
-    <input type="text" id="regAtivTitulo" placeholder="Ex: Lista de Exercícios 1">
+      <label>Turma Alvo *</label>
+      <select id="regAtivTurma"></select>
 
-    <label>Descrição / Enunciado</label>
-    <textarea id="regAtivDesc" placeholder="Descreva os critérios da atividade..." rows="3"></textarea>
+      <label>Matéria *</label>
+      <select id="regAtivMateria"></select>
 
-    <label>Data de Prazo Final *</label>
-    <input type="datetime-local" id="regAtivPrazo">
+      <label>Título da Atividade *</label>
+      <input type="text" id="regAtivTitulo" placeholder="Ex: Lista de Exercícios 1">
 
-    <button onclick="salvarNovaAtividade()">Criar e Vincular Atividade</button>
+      <label>Descrição / Enunciado</label>
+      <textarea id="regAtivDesc" placeholder="Descreva os critérios da atividade..." rows="3"></textarea>
+
+      <label>Data de Prazo Final *</label>
+      <input type="datetime-local" id="regAtivPrazo">
+
+      <button onclick="salvarNovaAtividade()">Criar e Vincular Atividade</button>
+    </div>
   </div>
-</div>
 
-<!-- Modal de relatório de entregas professor -->
-<div class="modal-relatorio" id="modalRelatorioEntregas">
-  <div class="modal-content">
-    <span class="modal-close" onclick="document.getElementById('modalRelatorioEntregas').style.display='none'">&times;</span>
-    <h3 id="tituloModalRelatorio">Entregas da Atividade</h3>
-    
-    <table>
-      <thead>
-        <tr>
-          <th >Aluno</th>
-          <th>Status</th>
-          <th>Data de Conclusão</th>
-        </tr>
-      </thead>
-      <tbody id="corpoTabelaRelatorio">
+  <!-- Modal de relatório de entregas professor -->
+  <div class="modal-relatorio" id="modalRelatorioEntregas">
+    <div class="modal-content">
+      <span class="modal-close"
+        onclick="document.getElementById('modalRelatorioEntregas').style.display='none'">&times;</span>
+      <h3 id="tituloModalRelatorio">Entregas da Atividade</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Aluno</th>
+            <th>Status</th>
+            <th>Data de Conclusão</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabelaRelatorio">
         </tbody>
-    </table>
+      </table>
+    </div>
   </div>
-</div>
-<script src="../assets/js/indexPage.js"></script>
+
+  <!-- Modal Fazer Chamada Professor -->
+  <div class="modal-relatorio" id="modalPresenca">
+    <div class="modal-content">
+      <span class="modal-close" onclick="document.getElementById('modalPresenca').style.display='none'">&times;</span>
+      <h3 id="tituloModalPresenca">Chamada da Aula</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Aluno</th>
+            <th>Presença</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabelaPresenca">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="../assets/js/indexPage.js"></script>
 </body>
+
 </html>
