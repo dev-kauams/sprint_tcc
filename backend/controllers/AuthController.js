@@ -33,7 +33,7 @@ class AuthController {
 
     // POST /api/register
     static async register(req, res) {
-        const { nome, email, cpf, telefone, dataNasc, password, passwordConfirm, id_nivel } = req.body;
+        const { nome, email, cpf, telefone, dataNasc, password, passwordConfirm } = req.body;
 
         if (!nome || !email || !cpf || !telefone || !dataNasc || !password)
             return res.status(400).json({ success: false, message: 'Preencha todos os campos obrigatórios.' });
@@ -45,7 +45,7 @@ class AuthController {
             return res.status(400).json({ success: false, message: 'Senha deve ter no mínimo 8 caracteres.' });
 
         try {
-            const nivel = parseInt(id_nivel) || 1; // padrão: Aluno
+            const nivel = 1;
             const usuario = await Usuario.cadastrar(nome, email, cpf, telefone, dataNasc, nivel, password);
             return res.status(201).json({ success: true, message: 'Cadastro realizado!', id: usuario.id_usuario });
         } catch (e) {

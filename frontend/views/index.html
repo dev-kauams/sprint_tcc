@@ -137,14 +137,14 @@
           <div class="header-right"><span class="dots">...</span></div>
         </header>
 
-        <div class="chat-content" id="chatContent"
+        <div class="chat-content" id="chatContent">
           <div>
             <p><i class="bi bi-chat-left-dots"></i> Escolha um Gurupo ao lado para ler e enviar mensagens.</p>
           </div>
           
           <div class="chat-input-area">
             <input type="text" id="chatInput" placeholder="Selecione um grupo primeiro..." disabled>
-            <button id="btnEnviarMsg" disabled onclick="enviarMensagemGurupo()">Enviar</button>
+            <button id="btnEnviarMsg" disabled>Enviar</button>
           </div>
         </div>
 
@@ -177,28 +177,28 @@
   </div>
 </div>
 
-<div class="modal-gl-overlay" id="modalCriarAula" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999;">
-  <div class="modal-gl" style="max-width: 500px; padding: 20px; background: #fff; border-radius: 12px; margin: 10% auto;">
+<div class="modal-gl-overlay" id="modalCriarAula">
+  <div class="modal-gl">
     <h3>Publicar Nova Aula</h3>
-    <div style="margin-bottom: 10px;">
+    <div class="modal-gl-field">
       <label>Selecionar Turma:</label>
-      <select id="regAulaTurma" style="width:100%; padding:8px; border-radius:6px; margin-top:5px;"></select>
+      <select id="regAulaTurma"></select>
     </div>
-    <div style="margin-bottom: 10px;">
+    <div class="modal-gl-field">
       <label>Título da Aula:</label>
-      <input type="text" id="regAulaTitulo" style="width:100%; padding:8px; border-radius:6px; margin-top:5px;">
+      <input type="text" id="regAulaTitulo">
     </div>
-    <div style="margin-bottom: 10px;">
+    <div class="modal-gl-field">
       <label>Conteúdo / Conteúdo Programático:</label>
-      <textarea id="regAulaConteudo" rows="4" style="width:100%; padding:8px; border-radius:6px; margin-top:5px;"></textarea>
+      <textarea id="regAulaConteudo" rows="4"></textarea>
     </div>
-    <div style="margin-bottom: 15px;">
+    <div class="modal-gl-field modal-gl-field-last">
       <label>Data da Aula:</label>
-      <input type="datetime-local" id="regAulaData" style="width:100%; padding:8px; border-radius:6px; margin-top:5px;">
+      <input type="datetime-local" id="regAulaData">
     </div>
-    <div style="display: flex; justify-content: flex-end; gap: 10px;">
-      <button onclick="document.getElementById('modalCriarAula').style.display='none'" style="padding:8px 16px; border-radius:6px; border:1px solid #ccc; background:none; cursor:pointer;">Cancelar</button>
-      <button onclick="salvarNovaAula()" style="padding:8px 16px; border-radius:6px; background:#532B88; color:#fff; border:none; cursor:pointer;">Publicar Aula</button>
+    <div class="modal-gl-actions">
+      <button class="modal-gl-cancel" onclick="document.getElementById('modalCriarAula').style.display='none'">Cancelar</button>
+      <button class="modal-gl-submit" onclick="salvarNovaAula()">Publicar Aula</button>
     </div>
   </div>
 </div>

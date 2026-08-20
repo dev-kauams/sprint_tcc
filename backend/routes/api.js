@@ -51,6 +51,8 @@ router.post('/aulas/:id/presenca',  autenticado, professorOuGestao, AulaControll
 router.get ('/gurupos',        autenticado, TurmaController.listarGurupos);
 router.post('/gurupos/criar',  autenticado, TurmaController.criarGurupo);
 router.post('/gurupos/entrar', autenticado, TurmaController.entrarGurupo);
+router.get ('/gurupos/:id/mensagens', autenticado, TurmaController.listarMensagens);
+router.post('/gurupos/:id/mensagens', autenticado, TurmaController.enviarMensagem);
 
 // ── ATIVIDADES ────────────────────────────────────────────────
 router.get   ('/atividades',           autenticado,                    AtividadeController.listar);

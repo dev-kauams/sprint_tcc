@@ -8,14 +8,65 @@
 }
 
 :root {
-  --bg-base-w: #f4effa;
-  --bg-base-d: #2f184b;
-  --bg-component-w: #d7c4ef;
-  --bg-component-d: #3b1f6b;
-  --bg-block: #532b88;
-  --text-base-w: #f4effa;
-  --text-base-d: #2f184b;
-  --br-base: 1.8rem;
+  --color-canvas: #f4effa;
+  --color-canvas-soft: #f8f4fc;
+  --color-surface: #d7c4ef;
+  --color-surface-strong: #3b1f6b;
+  --color-primary: #532b88;
+  --color-primary-dark: #2f184b;
+  --color-primary-deep: #2d1b4e;
+  --color-primary-border: #4a2b82;
+  --color-text: #2f184b;
+  --color-text-inverse: #f4effa;
+  --color-text-muted: #6f6680;
+  --color-border: rgba(59, 31, 107, 0.16);
+  --color-border-soft: rgba(59, 31, 107, 0.1);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-success: #4caf50;
+  --color-info: #2196f3;
+  --color-warning: #ff9800;
+  --color-danger: #e53935;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --bg-base-w: var(--color-canvas);
+  --bg-base-d: var(--color-primary-dark);
+  --bg-component-w: var(--color-surface);
+  --bg-component-d: var(--color-surface-strong);
+  --bg-block: var(--color-primary);
+  --text-base-w: var(--color-text-inverse);
+  --text-base-d: var(--color-text);
+
+  --font-family: "Stack Sans Text", sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --line-height-body: 1.4;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --br-base: var(--radius-lg);
+
+  --border-thin: 1px;
+  --border-control: 2px;
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.3);
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --z-nav: 100;
+  --z-modal: 9999;
 }
 
 ::selection {
@@ -28,13 +79,7 @@ html {
 }
 
 body {
-  background: radial-gradient(
-    circle at center,
-    #ffffff 0%,
-    #f8f4fc 45%,
-    #f4effa 75%,
-    #f0e4fe 100%
-  );
+  background: radial-gradient(circle at center, var(--color-white) 0%, var(--color-canvas-soft) 45%, var(--color-canvas) 75%, #f0e4fe 100%);
 }
 
 /* --- LOGIN BODY --- */
@@ -87,7 +132,7 @@ body {
     .search-bar {
       height: 70%;
       width: 50%;
-      background: linear-gradient(to left, #2f184b, #532b88);
+      background: linear-gradient(to left, var(--color-primary-dark), var(--color-primary));
       border-radius: var(--br-base);
       color: var(--text-base-w);
       display: flex;
@@ -102,7 +147,7 @@ body {
       display: flex;
       flex-direction: row;
       gap: 5px;
-      background-color: #2f184b;
+      background-color: var(--color-primary-dark);
       padding: 0.8rem;
       border-radius: var(--br-base);
       color: var(--text-base-w);
@@ -131,7 +176,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--color-overlay);
 
     .modal-content {
       background-color: var(--bg-component-w);
@@ -140,7 +185,7 @@ body {
       margin: 10% auto;
       padding: 25px;
       border-radius: var(--br-base);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow-md);
       position: relative;
 
       .modal-close {
@@ -152,13 +197,13 @@ body {
         color: var(--bg-block);
 
         &:hover {
-          color: #555;
+          color: var(--color-text-muted);
         }
       }
 
       h2 {
         margin-bottom: 20px;
-        color: #532b88;
+        color: var(--color-primary);
       }
 
       label {
@@ -206,7 +251,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--color-overlay);
 
     .modal-content {
       background: var(--bg-component-w);
@@ -233,7 +278,7 @@ body {
       }
 
       h3 {
-        color: #532b88;
+        color: var(--color-primary);
         margin-bottom: 15px;
       }
 
@@ -257,10 +302,10 @@ body {
 
         tbody {
           tr {
-            border-bottom: 1px solid #eee;
+            border-bottom: var(--border-thin) solid var(--color-border-soft);
 
             &:hover {
-              background: #fafafa;
+              background: var(--color-canvas-soft);
             }
           }
         }
@@ -272,7 +317,7 @@ body {
     display: none;
     width: 100vw;
     height: 100dvh;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--color-overlay);
     position: fixed;
 
     .modal {
@@ -429,7 +474,7 @@ body {
         width: 30dvh;
         background-color: var(--bg-block);
         color: var(--text-base-w);
-        border-radius: 10px;
+        border-radius: var(--radius-md);
         border: none;
         cursor: pointer;
         transition: background-color 0.3s ease;
@@ -445,7 +490,7 @@ body {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         place-items: center;
-        gap: 1.5rem;
+        gap: var(--space-5);
 
         .card-class {
           display: flex;
@@ -673,7 +718,7 @@ body {
                   border: 2px solid var(--bg-component-d);
                   border-radius: var(--br-base);
                   &::placeholder{
-                    color: #2d1b4e;
+                    color: var(--color-primary-deep);
                   }
                 }
 
@@ -716,7 +761,7 @@ body {
               color: var(--text-base-d);
 
               .text-muted {
-                color: #414040;
+                color: var(--color-text-muted);
                 text-align: center;
                 font-size: 0.7rem;
               }
@@ -806,18 +851,18 @@ body {
                 gap: 4px;
 
                 .username {
-                  font-size: 0.75rem;
-                  color: #aaa;
+                  font-size: var(--font-size-xs);
+                  color: var(--color-text-muted);
                   margin-left: 10px;
                 }
 
                 .bubble {
                   padding: 0.8rem 1.2rem;
-                  border-radius: 18px;
+                  border-radius: var(--radius-lg);
                   font-size: 0.9rem;
                   line-height: 1.4;
                   color: var(--text-base-w);
-                  background-color: #3b1f6b;
+                  background-color: var(--color-surface-strong);
 
                   &.audio {
                     display: flex;
@@ -845,8 +890,8 @@ body {
                 }
 
                 .bubble {
-                  background-color: #2d1b4e;
-                  border: 1px solid #4a2b82;
+                  background-color: var(--color-primary-deep);
+                  border: var(--border-thin) solid var(--color-primary-border);
                 }
 
                 .bubble-group {
@@ -1285,6 +1330,85 @@ body {
       }
     }
   }
+}
+
+.modal-gl-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-overlay);
+}
+
+.modal-gl {
+  width: min(100%, 500px);
+  margin: 5vh auto 0;
+  padding: var(--space-5);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-gl h3 {
+  margin-bottom: var(--space-5);
+  color: var(--color-text);
+}
+
+.modal-gl-field {
+  margin-bottom: var(--space-3);
+}
+
+.modal-gl-field-last {
+  margin-bottom: var(--space-5);
+}
+
+.modal-gl-field label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.modal-gl-field input,
+.modal-gl-field select,
+.modal-gl-field textarea {
+  width: 100%;
+  padding: var(--space-2);
+  border: var(--border-control) solid var(--color-surface-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.modal-gl-field textarea {
+  resize: vertical;
+}
+
+.modal-gl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.modal-gl-actions button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+}
+
+.modal-gl-cancel {
+  border: var(--border-thin) solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.modal-gl-submit {
+  border: var(--border-thin) solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 .disable-section {
   display: none !important;

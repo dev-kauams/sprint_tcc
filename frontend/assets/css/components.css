@@ -54,10 +54,11 @@
       width: clamp(220px, 80%, 28rem);
       height: clamp(2.7rem, 4vw, 3rem);
 
-      border-radius: var(--br-base);
-      border: 2px solid var(--bg-component-d);
+      border-radius: var(--radius-lg);
+      border: var(--border-control) solid var(--bg-component-d);
 
       color: var(--text-base-d);
+      background-color: transparent;
       font-size: clamp(0.9rem, 1vw, 1.25rem);
 
       overflow: hidden;
@@ -120,12 +121,12 @@
 
         padding: clamp(0.7rem, 1.2vw, 0.9rem) clamp(0.7rem, 1vw, 1rem);
 
-        border: 2px solid var(--bg-component-d);
-        border-radius: 0.5rem;
+        border: var(--border-control) solid var(--bg-component-d);
+        border-radius: var(--radius-sm);
 
         outline: none;
 
-        background-color: var(--bg-component-w);
+        background-color: transparent;
 
         font-size: clamp(0.9rem, 1vw, 1rem);
 
@@ -144,7 +145,7 @@
 
         &:focus {
           box-shadow: 0 0 0 2px var(--bg-component-w);
-          border-radius: var(--br-base);
+          border-radius: var(--radius-lg);
         }
 
         &:focus + label,
@@ -173,7 +174,7 @@
 
         background: var(--bg-component-w);
 
-        border-radius: 999px;
+        border-radius: var(--radius-pill);
 
         pointer-events: none;
 
@@ -395,7 +396,7 @@
 .icon {
   width: 3rem;
   height: 3rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background-color: var(--bg-component-w);
 
   display: flex;

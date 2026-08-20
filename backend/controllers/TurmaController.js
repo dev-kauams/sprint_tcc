@@ -16,6 +16,7 @@ class TurmaController {
 
     static async listarDisponiveis(req, res) {
         try {
+            if (req.session.usuario.id_nivel !== 1) return res.json([]);
             const id_aluno = req.session.usuario.id_usuario;
             // Seleciona apenas as turmas onde o aluno NÃO possui matrícula ativa
             const [rows] = await db.execute(`
@@ -33,9 +34,19 @@ class TurmaController {
     }
 
     static async buscarUm(req, res) {
+        const { id_usuario, id_nivel } = req.session.usuario;
         try {
             const t = await Turma.buscarPorId(req.params.id);
             if (!t) return res.status(404).json({ erro: 'Turma não encontrada.' });
+            if (id_nivel !== 3) {
+                const [acesso] = await db.execute(
+                    `SELECT t.id_turma FROM turma t
+                     LEFT JOIN matricula m ON m.id_turma = t.id_turma AND m.id_aluno = ?
+                     WHERE t.id_turma = ? AND (t.id_professor = ? OR m.id_aluno IS NOT NULL)`,
+                    [id_usuario, req.params.id, id_usuario]
+                );
+                if (acesso.length === 0) return res.status(403).json({ erro: 'Você não tem acesso a esta turma.' });
+            }
             res.json(t);
         } catch (e) { res.status(500).json({ erro: 'Erro ao buscar turma.' }); }
     }
@@ -83,13 +94,17 @@ class TurmaController {
 
     static async matricular(req, res) {
         const { id_aluno } = req.body;
+        const { id_usuario, id_nivel } = req.session.usuario;
+        if (id_nivel !== 1 && id_nivel !== 3) return res.status(403).json({ erro: 'Apenas alunos ou Gestão podem matricular.' });
+        if (id_aluno && id_nivel !== 3) return res.status(403).json({ erro: 'Você só pode matricular a própria conta.' });
         try {
-            await Turma.matricularAluno(id_aluno || req.session.usuario.id_usuario, req.params.id);
+            await Turma.matricularAluno(id_aluno || id_usuario, req.params.id);
             res.json({ mensagem: 'Matriculado com sucesso!' });
         } catch (e) { res.status(500).json({ erro: 'Erro ao matricular.' }); }
     }
 
     static async desmatricular(req, res) {
+        if (req.session.usuario.id_nivel !== 1) return res.status(403).json({ erro: 'Apenas alunos podem cancelar a própria matrícula.' });
         try {
             await Turma.desmatricularAluno(req.session.usuario.id_usuario, req.params.id);
             res.json({ mensagem: 'Desmatriculado.' });
@@ -138,9 +153,49 @@ class TurmaController {
         } catch (e) { res.status(500).json({ erro: 'Erro ao entrar no Gurupo.' }); }
     }
 
+    static async listarMensagens(req, res) {
+        try {
+            const id_usuario = req.session.usuario.id_usuario;
+            const [membro] = await db.execute(
+                'SELECT 1 FROM gurupo_membro WHERE id_gurupo = ? AND id_usuario = ?',
+                [req.params.id, id_usuario]
+            );
+            if (membro.length === 0) return res.status(403).json({ erro: 'Você não participa deste Gurupo.' });
+            const [rows] = await db.execute(
+                `SELECT gm.id_mensagem, gm.mensagem, gm.criado_em, gm.id_usuario, u.nome
+                 FROM gurupo_mensagem gm JOIN usuario u ON u.id_usuario = gm.id_usuario
+                 WHERE gm.id_gurupo = ? ORDER BY gm.criado_em ASC LIMIT 100`,
+                [req.params.id]
+            );
+            res.json(rows);
+        } catch (e) { res.status(500).json({ erro: 'Erro ao listar mensagens.' }); }
+    }
+
+    static async enviarMensagem(req, res) {
+        const mensagem = String(req.body.mensagem || '').trim();
+        if (!mensagem) return res.status(400).json({ erro: 'Mensagem não pode ser vazia.' });
+        if (mensagem.length > 2000) return res.status(400).json({ erro: 'Mensagem muito longa.' });
+        try {
+            const id_usuario = req.session.usuario.id_usuario;
+            const [membro] = await db.execute(
+                'SELECT 1 FROM gurupo_membro WHERE id_gurupo = ? AND id_usuario = ?',
+                [req.params.id, id_usuario]
+            );
+            if (membro.length === 0) return res.status(403).json({ erro: 'Você não participa deste Gurupo.' });
+            await db.execute(
+                'INSERT INTO gurupo_mensagem (id_gurupo, id_usuario, mensagem) VALUES (?, ?, ?)',
+                [req.params.id, id_usuario, mensagem]
+            );
+            res.status(201).json({ mensagem: 'Mensagem enviada.' });
+        } catch (e) { res.status(500).json({ erro: 'Erro ao enviar mensagem.' }); }
+    }
+
     // Alinhamento de chaves consertado e propriedades JSON padronizadas para o front
     static async ingressar(req, res) {
         try {
+            if (req.session.usuario.id_nivel !== 1) {
+                return res.status(403).json({ success: false, erro: 'Apenas alunos podem ingressar em turmas.' });
+            }
             const { id_turma } = req.body;
             const id_aluno = req.session.usuario.id_usuario;
 

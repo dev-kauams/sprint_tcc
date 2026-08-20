@@ -58,6 +58,7 @@
       border: 2px solid var(--bg-component-d);
 
       color: var(--text-base-d);
+      background-color: var(--bg-component-d);
       font-size: clamp(0.9rem, 1vw, 1.25rem);
 
       overflow: hidden;

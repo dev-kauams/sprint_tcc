@@ -8,16 +8,22 @@ const path    = require('path');
 const apiRoutes = require('./routes/api');
 const app       = express();
 const PORT      = process.env.PORT || 3001;
+const isProduction = process.env.NODE_ENV === 'production';
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (isProduction && !sessionSecret) {
+    throw new Error('SESSION_SECRET é obrigatório em produção.');
+}
 
 app.use(cors({ origin: `http://localhost:${PORT}`, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
-    secret:            process.env.SESSION_SECRET || 'gurus_secret',
+    secret:            sessionSecret || 'dev-only-session-secret',
     resave:            false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, secure: false, maxAge: 1000 * 60 * 60 * 8 }
+    cookie: { httpOnly: true, secure: isProduction, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 8 }
 }));
 
 // Estáticos

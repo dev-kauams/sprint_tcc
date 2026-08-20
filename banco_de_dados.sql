@@ -119,6 +119,17 @@ CREATE TABLE gurupo_membro (
     FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
 );
 
+-- ── Mensagens dos Gurupos ────────────────────────────────────
+CREATE TABLE gurupo_mensagem (
+    id_mensagem INT AUTO_INCREMENT PRIMARY KEY,
+    id_gurupo   INT NOT NULL,
+    id_usuario  INT NOT NULL,
+    mensagem    TEXT NOT NULL,
+    criado_em   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_gurupo)  REFERENCES gurupo(id_gurupo)   ON DELETE CASCADE,
+    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE CASCADE
+);
+
 -- ── Entregas e Confirmações de Atividades (Form Expansível) ───
 CREATE TABLE entrega_atividade (
     id_entrega   INT AUTO_INCREMENT PRIMARY KEY,

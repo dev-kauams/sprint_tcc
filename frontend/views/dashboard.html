@@ -8,13 +8,6 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <style>
-    :root {
-      --ink:    #2F184B;
-      --yellow: #f5d300;
-      --green:  #4caf50;
-      --red:    #e53935;
-    }
-
     body.body-dashboard {
       align-items: stretch; justify-content: flex-start;
       flex-direction: column; padding: 0;
@@ -28,19 +21,19 @@
       border-bottom: 4px solid var(--bg-block);
     }
     .dash-nav .brand { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
-    .dash-nav .brand span { color: #d4aaff; }
+    .dash-nav .brand span { color: var(--color-surface); }
     .dash-nav .nav-right { display: flex; align-items: center; gap: 1rem; }
     .dash-nav .badge-gestao {
-      background: var(--bg-block); color: #fff;
+      background: var(--bg-block); color: var(--color-white);
       font-size: .72rem; padding: 3px 10px; border-radius: 20px; font-weight: 700;
     }
     .dash-nav .nome-user { font-size: .85rem; opacity: .8; }
     .btn-logout {
-      background: transparent; border: 2px solid #ffffff50; color: #fff;
+      background: transparent; border: var(--border-control) solid rgba(255, 255, 255, 0.31); color: var(--color-white);
       padding: 5px 14px; border-radius: 20px; cursor: pointer; font-size: .82rem;
       transition: background .2s;
     }
-    .btn-logout:hover { background: #ffffff20; }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.12); }
 
     /* HERO */
     .dash-hero {
@@ -48,9 +41,9 @@
       padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem;
     }
     .dash-hero h1 {
-      font-size: 1.8rem; color: #f5d300; letter-spacing: 1px;
+      font-size: 1.8rem; color: var(--color-warning); letter-spacing: 1px;
     }
-    .dash-hero p { color: #d4aaff; font-size: .9rem; }
+    .dash-hero p { color: var(--color-surface); font-size: .9rem; }
 
     /* MAIN */
     .dash-main { padding: 1.5rem 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
@@ -60,13 +53,18 @@
     .stat-card {
       background: var(--bg-component-w); border-radius: var(--br-base);
       padding: 1.2rem 1.4rem; position: relative; overflow: hidden;
-      border: 2px solid #0001;
+      border: var(--border-thin) solid var(--color-border);
       transition: transform .15s, box-shadow .15s;
     }
     .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #0002; }
     .stat-card .accent { position: absolute; top:0; left:0; width:100%; height:5px; }
+    .stat-card .accent-primary { background: var(--color-primary); }
+    .stat-card .accent-success { background: var(--color-success); }
+    .stat-card .accent-info { background: var(--color-info); }
+    .stat-card .accent-warning { background: var(--color-warning); }
+    .stat-card .accent-danger { background: var(--color-danger); }
     .stat-card .icon   { font-size: 2rem; margin-bottom: .3rem; }
-    .stat-card .label  { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+    .stat-card .label  { font-size: var(--font-size-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--color-text-muted); }
     .stat-card .valor  { font-size: 2.5rem; font-weight: 900; color: var(--bg-base-d); line-height: 1.1; }
 
     /* SECTION TITLE */
@@ -80,11 +78,11 @@
     .table-wrap { background: var(--bg-component-w); border-radius: var(--br-base); overflow: hidden; margin-bottom: 2rem; }
     .dash-table { width: 100%; border-collapse: collapse; }
     .dash-table thead th {
-      background: var(--bg-base-d); color: #f5d300;
+      background: var(--bg-base-d); color: var(--color-warning);
       padding: .8rem 1rem; font-size: .85rem; text-align: left; letter-spacing: 1px;
     }
-    .dash-table tbody tr { border-bottom: 1px solid #eee; transition: background .15s; }
-    .dash-table tbody tr:hover { background: rgba(83,43,136,.08); }
+    .dash-table tbody tr { border-bottom: var(--border-thin) solid var(--color-border-soft); transition: background .15s; }
+    .dash-table tbody tr:hover { background: var(--color-border); }
     .dash-table td { padding: .7rem 1rem; font-size: .88rem; vertical-align: middle; color: var(--text-base-d); }
 
     /* Badges nível */
@@ -100,9 +98,9 @@
       cursor: pointer; transition: all .15s;
     }
     .btn-gl:hover { transform: translateY(-1px); }
-    .btn-gl.primary  { background: var(--bg-block); color: #fff; border-color: var(--bg-block); }
+    .btn-gl.primary  { background: var(--bg-block); color: var(--color-white); border-color: var(--bg-block); }
     .btn-gl.danger   { background: #ffcdd2; color: #b71c1c; }
-    .btn-gl.yellow   { background: #f5d300; color: var(--bg-base-d); }
+    .btn-gl.yellow   { background: var(--color-warning); color: var(--bg-base-d); }
     .btn-add-row {
       display: flex; align-items: center; gap: .5rem;
       font-size: .85rem; font-weight: 700; text-transform: uppercase;
@@ -192,31 +190,31 @@
   <!-- STAT CARDS -->
   <div class="stat-grid">
     <div class="stat-card">
-      <div class="accent" style="background:#532B88;"></div>
+      <div class="accent accent-primary"></div>
       <div class="icon">👨‍🎓</div>
       <div class="label">Alunos</div>
       <div class="valor" id="statAlunos">—</div>
     </div>
     <div class="stat-card">
-      <div class="accent" style="background:#4caf50;"></div>
+      <div class="accent accent-success"></div>
       <div class="icon">👨‍🏫</div>
       <div class="label">Professores</div>
       <div class="valor" id="statProfs">—</div>
     </div>
     <div class="stat-card">
-      <div class="accent" style="background:#2196f3;"></div>
+      <div class="accent accent-info"></div>
       <div class="icon">📚</div>
       <div class="label">Turmas</div>
       <div class="valor" id="statTurmas">—</div>
     </div>
     <div class="stat-card">
-      <div class="accent" style="background:#ff9800;"></div>
+      <div class="accent accent-warning"></div>
       <div class="icon">🎓</div>
       <div class="label">Aulas</div>
       <div class="valor" id="statAulas">—</div>
     </div>
     <div class="stat-card">
-      <div class="accent" style="background:#e53935;"></div>
+      <div class="accent accent-danger"></div>
       <div class="icon">📝</div>
       <div class="label">Atividades</div>
       <div class="valor" id="statAtiv">—</div>
@@ -384,6 +382,12 @@
 })();
 
 // ── Toast ─────────────────────────────────────────────────────
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[character]));
+}
+
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent   = msg;
@@ -442,14 +446,14 @@ function renderizarUsuarios(lista) {
     ? lista.map(u => {
         const d = u.criado_em ? new Date(u.criado_em).toLocaleDateString('pt-BR') : '—';
         return `<tr>
-          <td><strong>${u.nome}</strong></td>
-          <td>${u.email}</td>
+          <td><strong>${escapeHtml(u.nome)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
           <td><span class="badge-n ${nivelBadge[u.id_nivel]}">${nivelNome[u.id_nivel] || '?'}</span></td>
-          <td>${u.cpf || '—'}</td>
+          <td>${escapeHtml(u.cpf || '—')}</td>
           <td>${d}</td>
           <td>
             <button class="btn-gl yellow" onclick="editarUsuario(${u.id_usuario})">Editar</button>
-            <button class="btn-gl danger" onclick="deletarUsuario(${u.id_usuario},'${u.nome.replace(/'/g,"\\'")}')">Remover</button>
+            <button class="btn-gl danger" onclick="deletarUsuario(${u.id_usuario})">Remover</button>
           </td>
         </tr>`;
       }).join('')
@@ -496,7 +500,8 @@ document.getElementById('btnSalvarUsuario').addEventListener('click', async () =
   } catch { toast('Erro ao salvar.'); }
 });
 
-async function deletarUsuario(id, nome) {
+async function deletarUsuario(id) {
+  const nome = todosUsuarios.find(usuario => usuario.id_usuario === id)?.nome || 'este usuário';
   if (!confirm(`Remover "${nome}" permanentemente?`)) return;
   try {
     const resp = await fetch(`/api/usuarios/${id}`, { method: 'DELETE', credentials: 'include' });
@@ -519,7 +524,7 @@ async function carregarTurmas() {
     const profs = await rP.json();
 
     // Popula selects
-    const opts = '<option value="">Selecione...</option>' + profs.map(p => `<option value="${p.id_usuario}">${p.nome}</option>`).join('');
+    const opts = '<option value="">Selecione...</option>' + profs.map(p => `<option value="${p.id_usuario}">${escapeHtml(p.nome)}</option>`).join('');
     document.getElementById('tProf').innerHTML = opts;
 
     renderizarTurmas(todasTurmas);
@@ -531,13 +536,13 @@ function renderizarTurmas(lista) {
     ? lista.map(t => {
         const d = t.criado_em ? new Date(t.criado_em).toLocaleDateString('pt-BR') : '—';
         return `<tr>
-          <td><strong>${t.nome_turma}</strong></td>
-          <td>${t.descricao || '—'}</td>
-          <td>${t.nome_professor || '—'}</td>
+          <td><strong>${escapeHtml(t.nome_turma)}</strong></td>
+          <td>${escapeHtml(t.descricao || '—')}</td>
+          <td>${escapeHtml(t.nome_professor || '—')}</td>
           <td>${d}</td>
           <td>
             <button class="btn-gl yellow" onclick="editarTurma(${t.id_turma})">Editar</button>
-            <button class="btn-gl danger"  onclick="deletarTurma(${t.id_turma},'${t.nome_turma.replace(/'/g,"\\'")}')">Remover</button>
+            <button class="btn-gl danger"  onclick="deletarTurma(${t.id_turma})">Remover</button>
           </td>
         </tr>`;
       }).join('')
@@ -586,7 +591,8 @@ document.getElementById('btnSalvarTurma').addEventListener('click', async () => 
   } catch { toast('Erro ao salvar turma.'); }
 });
 
-async function deletarTurma(id, nome) {
+async function deletarTurma(id) {
+  const nome = todasTurmas.find(turma => turma.id_turma === id)?.nome_turma || 'esta turma';
   if (!confirm(`Remover turma "${nome}"?`)) return;
   try {
     const resp = await fetch(`/api/turmas/${id}`, { method: 'DELETE', credentials: 'include' });
@@ -604,15 +610,16 @@ async function carregarAulas() {
     document.getElementById('tbodyAulas').innerHTML = aulas.length
       ? aulas.map(a => {
           const d = new Date(a.data_aula).toLocaleString('pt-BR');
-          const c = a.conteudo.length > 60 ? a.conteudo.substring(0, 60) + '…' : a.conteudo;
+          const conteudo = String(a.conteudo || '');
+          const c = conteudo.length > 60 ? conteudo.substring(0, 60) + '…' : conteudo;
           return `<tr>
-            <td><strong>${a.titulo}</strong></td>
+            <td><strong>${escapeHtml(a.titulo)}</strong></td>
             <td>${d}</td>
-            <td>${a.nome_turma || '—'}</td>
-            <td title="${a.conteudo}">${c}</td>
+            <td>${escapeHtml(a.nome_turma || '—')}</td>
+            <td title="${escapeHtml(conteudo)}">${escapeHtml(c)}</td>
             <td>
               <button class="btn-gl yellow" onclick="editarAula(${a.id_aula})">Editar</button>
-              <button class="btn-gl danger"  onclick="deletarAula(${a.id_aula},'${a.titulo.replace(/'/g,"\\'")}')">Remover</button>
+              <button class="btn-gl danger"  onclick="deletarAula(${a.id_aula})">Remover</button>
             </td>
           </tr>`;
         }).join('')
@@ -624,7 +631,7 @@ async function popularSelectsTurma() {
   try {
     const resp  = await fetch('/api/turmas', { credentials: 'include' });
     const turmas = await resp.json();
-    const opts  = '<option value="">Selecione...</option>' + turmas.map(t => `<option value="${t.id_turma}">${t.nome_turma}</option>`).join('');
+    const opts  = '<option value="">Selecione...</option>' + turmas.map(t => `<option value="${t.id_turma}">${escapeHtml(t.nome_turma)}</option>`).join('');
     document.getElementById('aTurma').innerHTML  = opts;
     document.getElementById('atTurma').innerHTML = opts;
   } catch { /* silencioso */ }
@@ -670,7 +677,7 @@ document.getElementById('btnSalvarAula').addEventListener('click', async () => {
   } catch { toast('Erro ao salvar aula.'); }
 });
 
-async function deletarAula(id, titulo) {
+async function deletarAula(id, titulo = 'esta aula') {
   if (!confirm(`Remover aula "${titulo}"?`)) return;
   try {
     const resp = await fetch(`/api/aulas/${id}`, { method: 'DELETE', credentials: 'include' });
@@ -690,13 +697,13 @@ async function carregarAtividades() {
           const prazo   = new Date(at.prazo).toLocaleDateString('pt-BR');
           const vencida = new Date(at.prazo) < new Date();
           return `<tr>
-            <td><strong>${at.titulo}</strong></td>
-            <td>${at.nome_materia || '—'}</td>
-            <td>${at.nome_turma   || '—'}</td>
+            <td><strong>${escapeHtml(at.titulo)}</strong></td>
+            <td>${escapeHtml(at.nome_materia || '—')}</td>
+            <td>${escapeHtml(at.nome_turma || '—')}</td>
             <td style="color:${vencida ? '#e53935' : 'inherit'}">${prazo}</td>
             <td>
               <button class="btn-gl yellow" onclick="editarAtividade(${at.id_atividade})">Editar</button>
-              <button class="btn-gl danger"  onclick="deletarAtividade(${at.id_atividade},'${at.titulo.replace(/'/g,"\\'")}')">Remover</button>
+              <button class="btn-gl danger"  onclick="deletarAtividade(${at.id_atividade})">Remover</button>
             </td>
           </tr>`;
         }).join('')
@@ -756,7 +763,7 @@ document.getElementById('btnSalvarAtiv').addEventListener('click', async () => {
   } catch { toast('Erro ao salvar atividade.'); }
 });
 
-async function deletarAtividade(id, titulo) {
+async function deletarAtividade(id, titulo = 'esta atividade') {
   if (!confirm(`Remover atividade "${titulo}"?`)) return;
   try {
     const resp = await fetch(`/api/atividades/${id}`, { method: 'DELETE', credentials: 'include' });

@@ -19,6 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── Toast ─────────────────────────────────────────────────────
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[character]));
+}
+
 function toast(msg) {
   const el = document.getElementById('toast');
   if (el) {
@@ -102,9 +108,10 @@ async function carregarTurmas() {
 
     grid.innerHTML = turmas.map(t => `
       <div class="card card-class">
-        <h3>${t.nome_turma}</h3>
-        <p>${t.descricao || 'Sem descrição'}</p>
-        <p>Prof: ${t.nome_professor || 'A definir'}</p>
+      <img src="../assets/img/1920x1080.jpg" alt="Imagem da turma" class="card-class-image">
+        <h3>${escapeHtml(t.nome_turma)}</h3>
+        <p>${escapeHtml(t.descricao || 'Sem descrição')}</p>
+        <p>Prof: ${escapeHtml(t.nome_professor || 'A definir')}</p>
         <button class="card-class-button">Ver mais informações</button>
       </div>`
     ).join('');
@@ -184,12 +191,12 @@ async function carregarAulas() {
       const data = new Date(a.data_aula).toLocaleString('pt-BR');
       return `
         <div class="card aula-card">
-          <h3>${a.titulo}</h3>
+          <h3>${escapeHtml(a.titulo)}</h3>
           <div class="meta">
             <span>${data}</span>
-            <span>${a.nome_turma || '—'}</span>
+            <span>${escapeHtml(a.nome_turma || '—')}</span>
           </div>
-          <p class="conteudo">${a.conteudo}</p>
+          <p class="conteudo">${escapeHtml(a.conteudo)}</p>
           <div class="buttons">
               <button>Ingressar</button>
               <button>Adicionar ao calendário</button>
@@ -237,16 +244,16 @@ async function carregarAtividades() {
 
       return `
         <div class="atividade-card" style="border: 1px solid ${vencida ? '#E53935' : '#2E7D32 '}">
-          <h3>${at.titulo}</h3>
+          <h3>${escapeHtml(at.titulo)}</h3>
           <div class="meta">
             <div class="meta-info">
               <span>Prazo: ${prazo}</span>
-              <span>Matéria: ${at.nome_materia || '—'}</span>
-              <span>Turma: ${at.nome_turma || '—'}</span>
+              <span>Matéria: ${escapeHtml(at.nome_materia || '—')}</span>
+              <span>Turma: ${escapeHtml(at.nome_turma || '—')}</span>
             </div>
             ${acaoHtml}
           </div>
-          ${at.descricao ? `<p class="conteudo">${at.descricao}</p>` : ''}
+          ${at.descricao ? `<p class="conteudo">${escapeHtml(at.descricao)}</p>` : ''}
           ${(vencida && usuarioLogado.id_nivel === 1 && at.entregue !== 1) ? '<span style="font-size:.75rem;color:#E53935;font-weight:700;">PRAZO ENCERRADO</span>' : ''}
         </div>`;
 
@@ -304,7 +311,7 @@ async function carregarTarefas() {
 
     lista.innerHTML = atividades.slice(0, 6).map(at => {
       const prazo = new Date(at.prazo).toLocaleDateString('pt-BR');
-      return `<li>${at.titulo} | ${prazo}</li>`;
+      return `<li>${escapeHtml(at.titulo)} | ${prazo}</li>`;
     }).join('');
   } catch { /* silencioso */ }
 }
@@ -358,6 +365,8 @@ document.getElementById('btnProxMes').addEventListener('click', () => {
 });
 
 // ── CHAT ─────────────────────────────────────────────────────
+let idGurupoSelecionado = null;
+
 document.getElementById('btnEnviarMsg').addEventListener('click', enviarMensagem);
 document.getElementById('chatInput').addEventListener('keypress', e => {
   if (e.key === 'Enter') enviarMensagem();
@@ -368,22 +377,40 @@ document.getElementById('buttonSidebar').addEventListener('click', () => {
   sidebar.classList.toggle('open-sidebar');
 });
 
-function enviarMensagem() {
+async function enviarMensagem() {
   const input = document.getElementById('chatInput');
   const texto = input.value.trim();
-  if (!texto) return;
+  if (!texto || !idGurupoSelecionado) return;
+  try {
+    const resp = await fetch(`/api/gurupos/${idGurupoSelecionado}/mensagens`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ mensagem: texto })
+    });
+    const data = await resp.json();
+    if (!resp.ok) return toast(data.erro || 'Erro ao enviar mensagem.');
+    input.value = '';
+    await carregarMensagensGurupo();
+  } catch { toast('Erro de comunicação com o servidor.'); }
+}
 
-  const content = document.getElementById('chatContent');
-  const div = document.createElement('div');
-  div.className = 'message outgoing';
-  div.innerHTML = `
-    <div class="bubble-group">
-      <div class="bubble">${texto}</div>
-    </div>
-    <img src="/assets/img/profile-pic-card.jpg" alt="Avatar" class="avatar">`;
-  content.appendChild(div);
-  content.scrollTop = content.scrollHeight;
-  input.value = '';
+async function carregarMensagensGurupo() {
+  if (!idGurupoSelecionado) return;
+  try {
+    const resp = await fetch(`/api/gurupos/${idGurupoSelecionado}/mensagens`, { credentials: 'include' });
+    const mensagens = await resp.json();
+    if (!resp.ok) return toast(mensagens.erro || 'Erro ao carregar mensagens.');
+    const content = document.getElementById('chatContent');
+    content.innerHTML = mensagens.length ? mensagens.map(mensagem => `
+      <div class="message ${mensagem.id_usuario === usuarioLogado.id_usuario ? 'outgoing' : 'incoming'}">
+        <div class="bubble-group">
+          <span class="username">${escapeHtml(mensagem.nome)}</span>
+          <div class="bubble">${escapeHtml(mensagem.mensagem)}</div>
+        </div>
+      </div>`).join('') : '<p class="text-center text-muted small">Nenhuma mensagem ainda.</p>';
+    content.scrollTop = content.scrollHeight;
+  } catch { toast('Erro de comunicação com o servidor.'); }
 }
 
 async function carregarMeusGurupos() {
@@ -402,14 +429,15 @@ async function carregarMeusGurupos() {
     gurupos.forEach(g => {
       container.innerHTML += `
         <button class="btn btn-sm btn-light text-start p-2 border-bottom d-flex justify-content-between align-items-center" 
-                onclick="selecionarGurupo(${g.id_gurupo}, '${g.nome}', '${g.codigo_acesso}')"
+                data-id="${escapeHtml(g.id_gurupo)}"
                 style="width: 100%; text-align: left; margin-bottom: 2px; border: 1px solid #eee; border-radius:4px;">
           <div>
-            <span style="display:block; font-weight:600; font-size:13px;"># ${g.nome}</span>
-            <small style="font-size:10px; color:#999;">Cód: ${g.codigo_acesso}</small>
+            <span style="display:block; font-weight:600; font-size:13px;"># ${escapeHtml(g.nome)}</span>
+            <small style="font-size:10px; color:#999;">Cód: ${escapeHtml(g.codigo_acesso)}</small>
           </div>
           <i class="bi bi-chevron-right small text-muted"></i>
         </button>`;
+      container.lastElementChild.addEventListener('click', () => selecionarGurupo(g.id_gurupo, g.nome, g.codigo_acesso));
     });
   } catch (err) {
     console.error('Erro ao buscar Gurupos:', err);
@@ -429,14 +457,15 @@ function selecionarGurupo(id, nome, codigo) {
 
   const chatContent = document.getElementById('chatContent');
   chatContent.innerHTML = `
-    <div class="text-center text-muted small my-3">Você entrou no canal de conversa histórico de ${nome}</div>
+    <div class="text-center text-muted small my-3">Você entrou no canal de conversa histórico de ${escapeHtml(nome)}</div>
     <div class="message incoming">
       <img src="/assets/img/profile-pic-card.jpg" alt="Avatar" class="avatar">
       <div class="bubble-group">
         <span class="username">Sistema Gurus</span>
-        <div class="bubble">Bem-vindo ao canal privado! Use o código <strong>${codigo}</strong> para convidar seus amigos da turma.</div>
+        <div class="bubble">Bem-vindo ao canal privado! Use o código <strong>${escapeHtml(codigo)}</strong> para convidar seus amigos da turma.</div>
       </div>
     </div>`;
+  carregarMensagensGurupo();
 }
 
 async function entrarEmGurupo() {
@@ -451,7 +480,7 @@ async function entrarEmGurupo() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: JSON.stringify({ codigo_acesso: codigo })
+      body: JSON.stringify({ codigo })
     });
 
     const data = await resp.json();
